@@ -1,0 +1,278 @@
+:root {
+    --bg-color: #f5f0e1;
+    --text-dark: #222222;
+    --teal-line: #55cccc;
+    --red-circle: #ee4444;
+    --circle-size: 160px;
+    --line-thickness: 4px;
+    --border-radius: 100px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    position: relative;
+}
+
+/* Header */
+.header {
+    text-align: right;
+    margin-bottom: 80px;
+    padding-right: 150px;
+}
+
+.header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    letter-spacing: -0.5px;
+}
+
+.header p {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #555;
+}
+
+/* Timeline */
+.timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.timeline-row {
+    display: flex;
+    align-items: center;
+    position: relative;
+    min-height: 250px;
+    width: 100%;
+}
+
+/* The Serpentine Line (Connectors) */
+.connector {
+    position: absolute;
+    border: var(--line-thickness) solid var(--teal-line);
+    z-index: 0;
+}
+
+/* Row 1 (Left circle) */
+.timeline-row.left .connector {
+    top: -100px; /* Connects to header */
+    left: 40px;
+    width: calc(100% - 100px);
+    height: calc(100% + 100px);
+    border-right: none;
+    border-top: none;
+    border-bottom-left-radius: var(--border-radius);
+}
+
+/* Row 2 (Right circle) */
+.timeline-row.right .connector {
+    top: 0;
+    right: 60px;
+    width: calc(100% - 100px);
+    height: 100%;
+    border-left: none;
+    border-top: none;
+    border-bottom-right-radius: var(--border-radius);
+    border-top-right-radius: var(--border-radius);
+}
+.timeline-row.right:not(.last) .connector {
+    height: calc(100% + 50px); /* overlap slightly */
+}
+
+/* Row 3 (Left circle) */
+.timeline-row:nth-child(3).left .connector {
+    top: 0;
+    left: 40px;
+    width: calc(100% - 100px);
+    height: 100%;
+    border-right: none;
+    border-top: none;
+    border-bottom-left-radius: var(--border-radius);
+    border-top-left-radius: var(--border-radius);
+}
+
+/* Row 4 (Right circle last) */
+.timeline-row.last .connector {
+    top: 0;
+    right: 60px;
+    width: calc(100% - 100px);
+    height: 150%;
+    border-left: none;
+    border-top: none;
+    border-bottom: none;
+    border-top-right-radius: var(--border-radius);
+}
+
+/* Circle Containers */
+.circle-container {
+    width: 50%;
+    display: flex;
+    position: relative;
+    z-index: 2;
+}
+
+.timeline-row.left .circle-container {
+    justify-content: flex-start;
+    padding-left: 20px;
+}
+
+.timeline-row.right .circle-container {
+    justify-content: flex-end;
+    padding-right: 40px;
+}
+
+/* Red Interactive Circles */
+.circle {
+    display: block;
+    width: var(--circle-size);
+    height: var(--circle-size);
+    background-color: var(--red-circle);
+    border-radius: 50%;
+    text-decoration: none;
+    box-shadow: 0 10px 30px rgba(238, 68, 68, 0.3);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.circle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(238, 68, 68, 0.5);
+}
+
+/* Content Blocks */
+.content {
+    width: 50%;
+    display: flex;
+    align-items: flex-start;
+    padding: 0 20px;
+    z-index: 2;
+}
+
+.timeline-row.left .content {
+    padding-left: 40px;
+}
+.timeline-row.right .content {
+    justify-content: flex-end;
+    text-align: right;
+    padding-right: 40px;
+}
+
+.number {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-right: 15px;
+    line-height: 1.2;
+}
+
+.timeline-row.right .number {
+    margin-right: 0;
+    margin-left: 15px;
+}
+
+.text h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.text p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #666;
+    max-width: 250px;
+}
+
+/* Silhouette */
+.silhouette {
+    position: absolute;
+    bottom: -30px;
+    left: -60px;
+    color: var(--text-dark);
+    opacity: 0.8;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 40px 15px;
+    }
+    
+    .header {
+        text-align: center;
+        padding-right: 0;
+    }
+    
+    .timeline-row {
+        flex-direction: column !important;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 60px;
+    }
+    
+    .circle-container, .content {
+        width: 100%;
+        justify-content: center !important;
+        padding: 0 !important;
+    }
+    
+    .circle {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 20px;
+    }
+    
+    .connector {
+        display: none; /* Simplify on mobile by hiding complex line */
+    }
+    
+    /* Simple vertical line for mobile */
+    .timeline::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: var(--line-thickness);
+        height: 100%;
+        background-color: var(--teal-line);
+        z-index: 0;
+    }
+    
+    .content {
+        flex-direction: column;
+        align-items: center !important;
+    }
+    
+    .number {
+        margin: 0 0 10px 0 !important;
+    }
+    
+    .timeline-row.right .text {
+        text-align: center;
+    }
+    .silhouette {
+        display: none;
+    }
+}
