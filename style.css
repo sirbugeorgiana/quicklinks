@@ -111,16 +111,28 @@ body {
     border-top-left-radius: var(--border-radius);
 }
 
-/* Row 4 (Right circle last) */
-.timeline-row.last .connector {
+/* Row 4 (Right circle) */
+.timeline-row:nth-child(4).right .connector {
     top: 0;
     right: 60px;
     width: calc(100% - 100px);
-    height: 150%;
+    height: 100%;
     border-left: none;
     border-top: none;
-    border-bottom: none;
+    border-bottom-right-radius: var(--border-radius);
     border-top-right-radius: var(--border-radius);
+}
+
+/* Row 5 (Left circle last) */
+.timeline-row.last .connector {
+    top: 0;
+    left: 40px;
+    width: calc(100% - 100px);
+    height: 150%;
+    border-right: none;
+    border-top: none;
+    border-bottom: none;
+    border-top-left-radius: var(--border-radius);
 }
 
 /* Circle Containers */
@@ -231,7 +243,15 @@ body {
         margin-bottom: 60px;
     }
     
-    .circle-container, .content {
+    .circle-container {
+        order: 1;
+        width: 100%;
+        justify-content: center !important;
+        padding: 0 !important;
+    }
+    
+    .content {
+        order: 2;
         width: 100%;
         justify-content: center !important;
         padding: 0 !important;
@@ -269,10 +289,12 @@ body {
         margin: 0 0 10px 0 !important;
     }
     
-    .timeline-row.right .text {
-        text-align: center;
+    .text {
+        text-align: center !important;
     }
     .silhouette {
         display: none;
     }
 }
+
+
