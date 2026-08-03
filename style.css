@@ -69,70 +69,47 @@ body {
 /* The Serpentine Line (Connectors) */
 .connector {
     position: absolute;
+    /* Overlap slightly to hide gaps and create continuous line */
+    top: calc(-1 * var(--line-thickness));
+    bottom: 0;
+    left: 40px;
+    right: 40px;
     border: var(--line-thickness) solid var(--teal-line);
     z-index: 0;
 }
 
 /* Row 1 (Left circle) */
-.timeline-row.left .connector {
+.timeline-row.left:first-child .connector {
     top: -100px; /* Connects to header */
-    left: 40px;
-    width: calc(100% - 100px);
-    height: calc(100% + 100px);
     border-right: none;
     border-top: none;
-    border-bottom-left-radius: var(--border-radius);
+    border-radius: 0 0 0 var(--border-radius);
 }
 
 /* Row 2 (Right circle) */
 .timeline-row.right .connector {
-    top: 0;
-    right: 60px;
-    width: calc(100% - 100px);
-    height: 100%;
     border-left: none;
-    border-top: none;
-    border-bottom-right-radius: var(--border-radius);
-    border-top-right-radius: var(--border-radius);
-}
-.timeline-row.right:not(.last) .connector {
-    height: calc(100% + 50px); /* overlap slightly */
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
 }
 
 /* Row 3 (Left circle) */
 .timeline-row:nth-child(3).left .connector {
-    top: 0;
-    left: 40px;
-    width: calc(100% - 100px);
-    height: 100%;
     border-right: none;
-    border-top: none;
-    border-bottom-left-radius: var(--border-radius);
-    border-top-left-radius: var(--border-radius);
+    border-radius: var(--border-radius) 0 0 var(--border-radius);
 }
 
 /* Row 4 (Right circle) */
 .timeline-row:nth-child(4).right .connector {
-    top: 0;
-    right: 60px;
-    width: calc(100% - 100px);
-    height: 100%;
     border-left: none;
-    border-top: none;
-    border-bottom-right-radius: var(--border-radius);
-    border-top-right-radius: var(--border-radius);
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
 }
 
 /* Row 5 (Left circle last) */
 .timeline-row.last .connector {
-    top: 0;
-    left: 40px;
-    width: calc(100% - 100px);
-    height: 150%;
+    bottom: -100px; /* Extends down */
     border-right: none;
-    border-top: none;
     border-bottom: none;
-    border-top-left-radius: var(--border-radius);
+    border-radius: var(--border-radius) 0 0 0;
 }
 
 /* Circle Containers */
@@ -178,6 +155,8 @@ body {
     align-items: flex-start;
     padding: 0 20px;
     z-index: 2;
+    position: relative;
+    background-color: var(--bg-color); /* Hides the teal line that passes under the text */
 }
 
 .timeline-row.left .content {
@@ -285,38 +264,29 @@ body {
     }
 
     /* Adjust Connectors for Mobile Curves */
-    .timeline-row.left .connector {
-        left: 20px;
-        width: calc(100% - 40px);
-        height: calc(100% + 50px);
-        border-bottom-left-radius: 40px;
+    .connector {
+        left: 48px;
+        right: 53px;
+    }
+    
+    .timeline-row.left:first-child .connector {
+        border-radius: 0 0 0 50px;
     }
     
     .timeline-row.right .connector {
-        right: 30px;
-        width: calc(100% - 40px);
-        border-bottom-right-radius: 40px;
-        border-top-right-radius: 40px;
+        border-radius: 0 50px 50px 0;
     }
     
     .timeline-row:nth-child(3).left .connector {
-        left: 20px;
-        width: calc(100% - 40px);
-        border-bottom-left-radius: 40px;
-        border-top-left-radius: 40px;
+        border-radius: 50px 0 0 50px;
     }
 
     .timeline-row:nth-child(4).right .connector {
-        right: 30px;
-        width: calc(100% - 40px);
-        border-bottom-right-radius: 40px;
-        border-top-right-radius: 40px;
+        border-radius: 0 50px 50px 0;
     }
     
     .timeline-row.last .connector {
-        left: 20px;
-        width: calc(100% - 40px);
-        border-top-left-radius: 40px;
+        border-radius: 50px 0 0 0;
     }
     
     .silhouette {
