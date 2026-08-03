@@ -225,10 +225,10 @@ body {
     opacity: 0.8;
 }
 
-/* Responsive Design */
+/* Responsive Design (Mobile Zig-Zag) */
 @media (max-width: 768px) {
     .container {
-        padding: 40px 15px;
+        padding: 40px 10px;
     }
     
     .header {
@@ -236,61 +236,89 @@ body {
         padding-right: 0;
     }
     
-    .timeline-row {
-        flex-direction: column !important;
-        align-items: center;
-        text-align: center;
-        margin-bottom: 60px;
+    .circle {
+        width: 80px;
+        height: 80px;
     }
     
+    .timeline-row {
+        min-height: 150px;
+    }
+
     .circle-container {
-        order: 1;
-        width: 100%;
-        justify-content: center !important;
-        padding: 0 !important;
+        width: 40%;
     }
     
     .content {
-        order: 2;
-        width: 100%;
-        justify-content: center !important;
-        padding: 0 !important;
-        flex-direction: column;
-        align-items: center !important;
+        width: 60%;
+        padding: 0 10px;
+    }
+
+    .timeline-row.left .circle-container {
+        padding-left: 10px;
+    }
+    .timeline-row.right .circle-container {
+        padding-right: 15px;
     }
     
-    .circle {
-        width: 120px;
-        height: 120px;
-        margin-bottom: 20px;
+    .timeline-row.left .content {
+        padding-left: 15px;
     }
-    
-    .connector {
-        display: none; /* Simplify on mobile by hiding complex line */
-    }
-    
-    /* Simple vertical line for mobile */
-    .timeline::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        width: var(--line-thickness);
-        height: 100%;
-        background-color: var(--teal-line);
-        z-index: 0;
+    .timeline-row.right .content {
+        padding-right: 15px;
     }
     
     .number {
-        order: 1;
-        margin: 0 0 10px 0 !important;
+        font-size: 18px;
+        margin-right: 8px;
+    }
+    .timeline-row.right .number {
+        margin-left: 8px;
     }
     
-    .text {
-        order: 2;
-        text-align: center !important;
+    .text h2 {
+        font-size: 13px;
+        margin-bottom: 4px;
     }
+    .text p {
+        font-size: 11px;
+    }
+
+    /* Adjust Connectors for Mobile Curves */
+    .timeline-row.left .connector {
+        left: 20px;
+        width: calc(100% - 40px);
+        height: calc(100% + 50px);
+        border-bottom-left-radius: 40px;
+    }
+    
+    .timeline-row.right .connector {
+        right: 30px;
+        width: calc(100% - 40px);
+        border-bottom-right-radius: 40px;
+        border-top-right-radius: 40px;
+    }
+    
+    .timeline-row:nth-child(3).left .connector {
+        left: 20px;
+        width: calc(100% - 40px);
+        border-bottom-left-radius: 40px;
+        border-top-left-radius: 40px;
+    }
+
+    .timeline-row:nth-child(4).right .connector {
+        right: 30px;
+        width: calc(100% - 40px);
+        border-bottom-right-radius: 40px;
+        border-top-right-radius: 40px;
+    }
+    
+    .timeline-row.last .connector {
+        left: 20px;
+        width: calc(100% - 40px);
+        border-top-left-radius: 40px;
+    }
+    
     .silhouette {
         display: none;
     }
